@@ -219,7 +219,7 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 .cta{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#FFFF27 0,#FFFF27 var(--fr,0vmax),rgba(255,255,39,.35) calc(var(--fr,0vmax) + 6vmax),var(--black) calc(var(--fr,0vmax) + 16vmax));color:var(--black);text-align:center;padding:clamp(100px,16vw,200px) 20px}
 .cta h2{position:relative;font-size:clamp(56px,11vw,170px);font-weight:500;line-height:.86;text-shadow:0 0 34px rgba(255,255,255,calc(var(--co,.3) * .9));filter:blur(var(--cb,14px));opacity:var(--co,.3);transition:filter .2s linear}
 .cta a{position:relative;display:inline-block;margin-top:34px;background:var(--black);color:var(--glow);border-radius:40px;padding:14px 26px;font-size:13px}
-.cta::after{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(var(--black),rgba(9,9,9,0));pointer-events:none;z-index:1}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--black) 0,rgba(9,9,9,0) 38%,rgba(9,9,9,0) 62%,var(--black) 100%);pointer-events:none;z-index:1}
 .cta h2,.cta a{z-index:2}
 .cta::before{content:"";position:absolute;left:50%;top:46%;width:calc(var(--fr,0vmax) * 1.1);aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;border-radius:50%;filter:blur(60px);opacity:.6}
 </style>
@@ -316,7 +316,7 @@ form button{justify-self:start;background:var(--glow);color:var(--black);border-
 </main>
 
 <style>
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:40px clamp(18px,4vw,56px);font-size:11px;color:#8a8a8a;border-top:1px solid #1f1f1f}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:40px clamp(18px,4vw,56px);font-size:11px;color:#8a8a8a}
 </style>
 <footer><span>3KDM S.R.L. · Via Morimondo 26, Milano · P.IVA 03239410602</span><span>info@3kdm.it</span></footer>
 
