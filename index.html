@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3KDM — All eyes on you (anteprima)</title>
+<meta name="claude:search" content="Anteprima di sito per uno studio creativo milanese: la home ha un video di montagne a tutto schermo con altri video che compaiono a turno in tre punti, e una luce oro o gialla che segue il puntatore e appare dove passa, con video che compaiono a sorpresa. Lettering molto grande, lavori in grandi immagini, una sezione experience con elenco dei servizi e un menu a tutto schermo con la lista dei clienti. Ricorda il portfolio di un'agenzia di moda e produzione video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Unbounded:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#090909;--white:#FCFBFA;--glow:#FFFF27;--gold:#BF981D;--gold-t:#E8C24A;--gold-rgb:191,152,29;--grey:#919191;
+--sans:'Unbounded',system-ui,sans-serif;--serif:'Bodoni Moda',Georgia,serif;--p:50%;--mx:50vw;--my:50vh}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.preview{position:fixed;top:0;left:0;right:0;z-index:95;background:var(--glow);color:var(--black);font-size:11px;text-align:center;padding:6px 12px}
+.loader{position:fixed;inset:0;z-index:100;background:var(--black);display:flex;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader .n{font-family:var(--serif);font-size:clamp(80px,14vw,200px);color:var(--glow);text-shadow:0 0 30px rgba(255,255,39,.6)}
+.loader small{position:absolute;bottom:40px;font-size:11px;color:var(--grey)}
+.dot{position:fixed;left:var(--mx);top:var(--my);z-index:90;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--glow);pointer-events:none;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s}
+.dot.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media (hover:none){.dot{display:none}}
+header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);mix-blend-mode:difference;color:#fff}
+.logo{font-weight:700;font-size:20px;letter-spacing:.32em}
+.logo{display:inline-flex}
+.logo span{display:inline-block;animation:lwave 6.4s ease-in-out infinite}
+.logo span:nth-child(2){animation-delay:-.9s}.logo span:nth-child(3){animation-delay:-1.8s}.logo span:nth-child(4){animation-delay:-2.7s}
+@keyframes lwave{0%,100%{filter:blur(0)}25%{filter:blur(2.4px)}50%{filter:blur(.3px)}75%{filter:blur(1.2px)}}
+.menu-btn{font-size:12px;letter-spacing:.08em;display:flex;gap:10px;align-items:center}
+.menu-btn span{display:block;width:26px;height:1px;background:currentColor;box-shadow:0 6px 0 currentColor}
+</style>
+<div class="preview">Anteprima di proposta — non è il sito ufficiale di 3KDM</div>
+<style>
+.views{position:fixed;left:14px;bottom:14px;z-index:99;display:flex;gap:2px;background:rgba(9,9,9,.85);border:1px solid #333;border-radius:30px;padding:4px;font-size:11px}
+.views button{padding:7px 12px;border-radius:20px;color:#ccc}
+.views button[aria-pressed="true"]{background:var(--glow);color:var(--black)}
+.stage{position:fixed;inset:26px 0 0 0;z-index:98;background:#1b1b1b;display:none;align-items:center;justify-content:center;padding:20px 0 64px}
+.stage.on{display:flex}
+.stage iframe{height:100%;border:0;border-radius:18px;background:#000;box-shadow:0 0 0 8px #2a2a2a,0 30px 80px rgba(0,0,0,.6)}
+.stage span{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;color:#888}
+</style>
+<div class="views" id="views" role="group" aria-label="Vista"><button data-w="0" aria-pressed="true">Desktop</button><button data-w="820" aria-pressed="false">Tablet</button><button data-w="390" aria-pressed="false">Mobile</button></div>
+<div class="stage" id="stage"><iframe id="stageFrame" title="Anteprima in altra misura"></iframe><span id="stageLbl"></span></div>
+<div class="loader" id="loader" aria-hidden="true"><span class="n" id="count">0</span><small>All eyes on you.</small></div>
+<div class="dot" id="dot" aria-hidden="true"></div>
+<header>
+  <a href="#home" class="logo" aria-label="3KDM, home"><span>3</span><span>K</span><span>D</span><span>M</span></a>
+  <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true"></span></button>
+</header>
+
+<style>
+.menu{position:fixed;inset:0;z-index:85;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.55fr) minmax(0,.9fr);visibility:hidden;pointer-events:none}
+.menu.on{visibility:visible;pointer-events:auto}
+.menu>div{transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.menu.on>div{transform:none}
+.menu>div:nth-child(2){transition-delay:.05s}.menu>div:nth-child(3){transition-delay:.1s}
+.m-clients{background:var(--white);color:var(--black);padding:96px clamp(20px,3vw,44px) 40px;overflow:auto}
+.m-clients p{font-size:11px;color:#777;margin-bottom:18px}
+.m-clients ul{list-style:none}
+.m-clients li a{display:block;font-family:var(--serif);font-size:clamp(24px,2.6vw,40px);line-height:1.12;transition:color .2s,padding .3s}
+.m-clients li a:hover,.m-clients li a:focus-visible{color:var(--black);padding-left:14px;font-style:italic}
+.m-links{background:var(--white);color:var(--black);padding:96px 20px 40px;font-size:12px;border-left:1px solid #e6e3dd}
+.m-links h4{font-weight:400;font-size:10px;color:#888;margin:22px 0 8px}
+.m-links a{display:block;line-height:1.9}
+.m-links a:hover{text-decoration:underline}
+.m-prev{background:var(--black);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.m-prev video,.m-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.m-prev .cap{position:relative;font-family:var(--serif);font-size:clamp(28px,3vw,48px);text-align:center;padding:20px;text-shadow:0 0 24px rgba(0,0,0,.7)}
+.m-close{position:absolute;top:40px;right:clamp(18px,4vw,56px);z-index:3;font-size:12px;color:var(--glow);background:var(--black);border:1px solid var(--black);opacity:0;transition:opacity .4s .3s}
+.menu.on .m-close{opacity:1}
+.m-close{border-radius:40px;padding:8px 16px}
+@media (max-width:760px){.menu{grid-template-columns:1fr}.m-links,.m-prev{display:none}}
+</style>
+<div class="menu" id="menu" role="dialog" aria-label="Menu" aria-modal="true">
+  <div class="m-clients">
+    <p>Brand con cui hanno lavorato</p>
+    <ul id="clients"></ul>
+  </div>
+  <div class="m-links">
+    <h4>Studio</h4>
+    <a href="#lavori">Lavori</a><a href="#experience">Experience</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a>
+    <h4>Seguici</h4>
+    <a href="https://www.instagram.com/3kdm.it/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://it.linkedin.com/company/3kdm" target="_blank" rel="noopener">LinkedIn</a>
+    <h4>Scrivici</h4>
+    <span>info@3kdm.it</span>
+    <h4>Dove</h4>
+    <span>Via Morimondo 26<br>20143 Milano</span>
+  </div>
+  <button class="m-close" id="closeMenu">Chiudi</button>
+  <div class="m-prev" id="mprev">
+    <video id="mvid" muted loop playsinline preload="none"></video>
+    <span class="cap" id="mcap">All eyes on you.</span>
+  </div>
+</div>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+<style>
+.page{display:none}.page.on{display:block}
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;background:var(--black)}
+.hero .master{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(9,9,9,.28) 20%,rgba(9,9,9,.55) 100%)}
+.light{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.light i,.light b{position:absolute;inset:0;transition:opacity .9s ease}
+.light .gz-dark{background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),transparent 0,transparent 14vmax,rgba(9,9,9,.72) 52vmax)}
+.light .gz-gold{mix-blend-mode:screen;background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(232,194,74,.62) 0,rgba(191,152,29,.32) 16vmax,transparent 42vmax);filter:blur(10px)}
+.light .gw-yel{mix-blend-mode:screen;background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(255,255,39,.62) 0,rgba(255,255,90,.3) 18vmax,transparent 46vmax);filter:blur(10px)}
+.light .gw-haze{background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.16) 0,transparent 40vmax)}
+.hero.glaze .gw-yel,.hero.glaze .gw-haze{opacity:0}
+.hero.glow .gz-dark,.hero.glow .gz-gold{opacity:0}
+.veil{position:absolute;inset:0;z-index:4;pointer-events:none}
+.veil i{position:absolute;top:0;bottom:0;width:58%;opacity:0;transition:opacity .8s ease}
+.veil .vl{left:0;background:linear-gradient(to left,rgba(9,9,9,0),rgba(9,9,9,.93) 16%)}
+.veil .vr{right:0;background:linear-gradient(to right,rgba(9,9,9,0),rgba(9,9,9,.93) 16%)}
+.hero.glow .veil .vl,.hero.glaze .veil .vr{opacity:1}
+.words>div{transition:opacity .8s ease,filter .8s ease}
+.hero.glow .words>div:first-child,.hero.glaze .words>div:last-child{opacity:.1;filter:blur(2px)}
+@media (max-width:760px){.veil i{left:0;right:0;width:auto;height:58%}.veil .vl{top:0;bottom:auto;background:linear-gradient(to top,rgba(9,9,9,0),rgba(9,9,9,.93) 16%)}.veil .vr{bottom:0;top:auto;background:linear-gradient(to bottom,rgba(9,9,9,0),rgba(9,9,9,.93) 16%)}}
+.win{position:absolute;z-index:3;overflow:hidden;border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;filter:blur(14px);transition:opacity 1s ease,filter 1s ease}
+.win.on{opacity:1;filter:blur(0)}
+.win video{width:100%;height:100%;object-fit:cover}
+.win figcaption{position:absolute;left:10px;bottom:8px;font-size:10px;color:#fff;mix-blend-mode:difference}
+.w1{width:24vw;aspect-ratio:9/16;max-height:82vh;left:3%;bottom:4%}
+.w2{width:32vw;aspect-ratio:1;max-height:70vh;max-width:70vh;right:3%;top:50%;transform:translateY(-50%)}
+.w3{width:44vw;aspect-ratio:16/9;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media (max-width:760px){.w1{width:42vw}.w2{width:56vw;top:12%;transform:none}.w3{width:88vw;top:auto;bottom:8%;left:6%;transform:none}}
+.words{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,6vw,110px);align-items:center;padding:0 clamp(20px,5vw,72px);pointer-events:none}
+.words>div:first-child{justify-self:end;text-align:right}
+.words>div:last-child{justify-self:start}
+.wg{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(70px,12vw,200px);line-height:.85;color:var(--gold-t);text-shadow:0 0 24px rgba(var(--gold-rgb),.9),0 0 80px rgba(var(--gold-rgb),.55)}
+.ww{font-weight:500;font-size:clamp(58px,10vw,168px);line-height:.9;color:var(--glow);filter:blur(.4px);text-shadow:0 0 20px rgba(255,255,39,.9),0 0 70px rgba(255,255,160,.75)}
+.souls{font-size:clamp(12px,1vw,14px);line-height:1.55;margin-top:18px;color:#ece7dc;max-width:330px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.words>div:first-child .souls{margin-left:auto;font-family:var(--serif);font-size:clamp(14px,1.15vw,17px)}
+.founder{font-size:11px;color:rgba(255,255,255,.16);margin-top:10px}
+.tilt{position:absolute;z-index:6;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;background:rgba(9,9,9,.75);color:#fff;border-radius:30px;padding:9px 16px;display:none}
+@media (max-width:760px){.words{grid-template-columns:1fr;align-content:center;row-gap:44px}.words>div{justify-self:center!important;text-align:center!important}.souls{margin:14px auto 0!important}}
+</style>
+<div class="hero glaze" id="hero">
+  <video class="master" src="assets/neve.mp4" poster="assets/neve.jpg" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <figure class="win w1"><video src="assets/lampade.mp4" muted loop playsinline preload="auto"></video><figcaption>Urban Lighting · Tratto</figcaption></figure>
+  <figure class="win w3"><video src="assets/3kdmtv.mp4" muted loop playsinline preload="auto"></video><figcaption>3KDMTV</figcaption></figure>
+  <figure class="win w2"><video src="assets/makeup.mp4" muted loop playsinline preload="auto"></video><figcaption>Nutritask</figcaption></figure>
+  <div class="light" aria-hidden="true"><b class="gz-dark"></b><i class="gz-gold"></i><b class="gw-haze"></b><i class="gw-yel"></i></div>
+  <div class="veil" aria-hidden="true"><i class="vl"></i><i class="vr"></i></div>
+  <div class="words">
+    <div><h1 class="wg">Glaze.</h1><p class="souls">L'anima riflessiva. Ricerca estetica, radici nel lusso e direzione creativa: il tempo lungo delle idee che durano.</p><p class="founder">Giorgio Mallone</p></div>
+    <div><p class="ww">Glow.</p><p class="souls">L'anima contemporanea. Digital-native, social-first e veloce: legge piattaforme e cultura di internet in tempo reale.</p><p class="founder">Lollo Di Cosmo</p></div>
+  </div>
+  <button class="tilt" id="tilt">Tocca e inclina il telefono</button>
+</div>
+
+<style>
+.statement{position:relative;height:220vh;background:var(--black)}
+.statement .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
+.statement .halo{position:absolute;left:50%;top:var(--hy2,50%);width:70vmax;height:40vmax;margin:-20vmax 0 0 -35vmax;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,39,.55),rgba(255,255,39,.12) 45%,transparent 70%);filter:blur(40px);opacity:var(--ho,0);transform:scale(var(--hs,.4))}
+.statement p{position:relative;font-family:var(--sans);font-size:clamp(50px,9vw,160px);font-weight:500;line-height:.9;color:transparent;background:radial-gradient(circle at 50% var(--gy,0%),#FFFF27 0,#FFFF27 calc(var(--gr,0%) * .8),transparent var(--gr,0%));-webkit-background-clip:text;background-clip:text;filter:blur(.4px) drop-shadow(0 0 calc(var(--gk,0) * 20px) rgba(255,255,39,.9)) drop-shadow(0 0 calc(var(--gk,0) * 60px) rgba(255,255,160,.6))}
+</style>
+<div class="statement" id="stmt"><div class="stick"><div class="halo"></div><p>From ideas<br>to impact.</p></div></div>
+
+<style>
+.sec{padding:clamp(70px,10vw,130px) clamp(18px,4vw,56px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,56px)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,130px);line-height:.9}
+.h2 i{color:var(--glow)}
+.link{font-size:12px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(16px,2vw,28px)}
+.case{display:block}
+.case .media{position:relative;overflow:hidden;border-radius:3px;background:#141414;aspect-ratio:4/5}
+.case.wide{grid-column:span 2}.case.wide .media{aspect-ratio:16/8}
+.case .media img,.case .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s;filter:saturate(.95)}
+.case:hover .media img,.case:hover .media video{transform:scale(1.04)}
+.case h3{margin-top:16px;font-weight:700;font-size:clamp(18px,2vw,26px);letter-spacing:.01em;text-transform:uppercase}
+.case p{font-size:12px;line-height:1.6;color:#bdbdbd;margin-top:6px;max-width:420px;text-transform:uppercase}
+.case.txt .media{display:flex;align-items:center;justify-content:center;background:var(--glow);color:var(--black);aspect-ratio:4/5}
+.case.txt .media span{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5vw,76px);text-align:center;line-height:1}
+.case.offset{margin-top:clamp(40px,8vw,120px)}
+@media (max-width:760px){.cases{grid-template-columns:1fr}.case.wide{grid-column:auto}.case.wide .media{aspect-ratio:4/3}.case.offset{margin-top:0}}
+</style>
+<section class="sec" id="cases-home">
+  <div class="sec-head"><h2 class="h2">Selected <i>cases</i></h2><a class="link" href="#lavori">Tutti i lavori</a></div>
+  <div class="cases" id="casesHome"></div>
+</section>
+
+<style>
+.exp{position:relative;overflow:hidden;text-align:center;padding:clamp(100px,14vw,200px) 20px;border-top:1px solid #1c1c1c}
+.exp small{position:relative;display:block;font-size:11px;color:var(--grey);margin-bottom:26px}
+.exp ul{position:relative;list-style:none}
+.exp li{font-family:var(--serif);font-size:clamp(30px,4.6vw,70px);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em}
+.exp li i{font-style:normal;font-weight:400;font-family:var(--sans);font-size:.62em;color:var(--glow);text-transform:none;letter-spacing:0}
+.exp li b{font-weight:400;font-family:var(--sans);font-size:.62em;color:var(--glow);text-transform:none;letter-spacing:0}
+</style>
+<section class="exp" id="exp-home">
+  <small>Experience: come lavoriamo</small>
+  <ul>
+    <li>Creative <i>direction</i></li>
+    <li>Content <b>production</b></li>
+    <li><i>Video</i> e foto</li>
+    <li>Paid media <b>e creator</b></li>
+    <li><i>Eventi</i> e attivazioni</li>
+    <li>Cultural <i>moments</i></li>
+  </ul>
+</section>
+
+<style>
+.cta{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#FFFF27 0,#FFFF27 var(--fr,0vmax),rgba(255,255,39,.35) calc(var(--fr,0vmax) + 6vmax),var(--black) calc(var(--fr,0vmax) + 16vmax));color:var(--black);text-align:center;padding:clamp(100px,16vw,200px) 20px}
+.cta h2{position:relative;font-size:clamp(56px,11vw,170px);font-weight:500;line-height:.86;text-shadow:0 0 34px rgba(255,255,255,calc(var(--co,.3) * .9));filter:blur(var(--cb,14px));opacity:var(--co,.3);transition:filter .2s linear}
+.cta a{position:relative;display:inline-block;margin-top:34px;background:var(--black);color:var(--glow);border-radius:40px;padding:14px 26px;font-size:13px}
+.cta::after{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(var(--black),rgba(9,9,9,0));pointer-events:none;z-index:1}
+.cta h2,.cta a{z-index:2}
+.cta::before{content:"";position:absolute;left:50%;top:46%;width:calc(var(--fr,0vmax) * 1.1);aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;border-radius:50%;filter:blur(60px);opacity:.6}
+</style>
+<section class="cta" id="cta"><h2>All eyes<br>on you.</h2><a href="#contatti">Raccontaci il progetto</a></section>
+</section>
+
+<!-- LAVORI -->
+<section class="page" id="p-lavori">
+  <div class="sec" style="padding-top:clamp(140px,20vh,200px)">
+    <div class="sec-head"><h1 class="h2">Lavori</h1><span class="link" style="border:0;color:var(--grey)">Crediti dalle didascalie pubbliche dei progetti</span></div>
+    <div class="cases" id="casesAll"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="page" id="p-experience">
+<style>
+.exp-page{padding-top:clamp(140px,20vh,200px)}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:40px}
+.sys>div{position:relative;min-height:62vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.sys video,.sys img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.9);transition:filter .8s}
+.sys>div:hover video,.sys>div:hover img{filter:brightness(.7)}
+.sys h3{position:relative;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1}
+.sys p{position:relative;font-size:12px;line-height:1.6;margin-top:12px;max-width:300px;color:#e5e5e5}
+@media (max-width:760px){.sys{grid-template-columns:1fr}.sys>div{min-height:60vh}}
+</style>
+  <div class="sec exp-page">
+    <h1 class="h2">Experience</h1>
+    <div class="sys">
+      <div><video src="assets/makeup.mp4" muted loop playsinline autoplay></video><h3>Creative and content systems</h3><p>Linguaggi, contenuti e direzione creativa che danno ritmo e riconoscibilità ai brand.</p></div>
+      <div><video src="assets/3kdmtv.mp4" muted loop playsinline autoplay></video><h3>Growth and distribution systems</h3><p>Paid media, creator e piattaforme per portare i contenuti alle persone giuste.</p></div>
+      <div><video src="assets/lampade.mp4" muted loop playsinline autoplay></video><h3>Brand experiences and cultural moments</h3><p>Eventi, attivazioni e momenti culturali che diventano storia e amplificazione.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section class="page" id="p-studio">
+<style>
+.studio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:100vh}
+.studio>div{position:relative;overflow:hidden;padding:clamp(140px,20vh,200px) clamp(20px,5vw,72px) 60px;display:flex;flex-direction:column;justify-content:flex-end}
+.studio .a{background:var(--black)}
+.studio .a::before{content:"";position:absolute;left:-10%;top:10%;width:70%;aspect-ratio:1;border-radius:50%;background:var(--gold);filter:blur(120px);opacity:.35}
+.studio .b{background:var(--glow);color:var(--black)}
+.studio .b::before{content:"";position:absolute;right:-10%;top:5%;width:70%;aspect-ratio:1;border-radius:50%;background:#fff;filter:blur(110px);opacity:.85}
+.studio .lead{position:relative;font-size:clamp(16px,1.4vw,20px);line-height:1.55;max-width:440px;margin-top:22px}
+.studio .a .lead{font-family:var(--serif)}
+.studio .fd{position:relative;font-size:12px;margin-top:26px}
+.place{position:relative;height:80vh;overflow:hidden}
+.place img{width:100%;height:100%;object-fit:cover}
+.place p{position:absolute;left:clamp(20px,4vw,56px);bottom:40px;font-family:var(--serif);font-size:clamp(36px,6vw,90px);line-height:.95;text-shadow:0 0 30px rgba(0,0,0,.5)}
+.endiadi{text-align:center;padding:clamp(80px,12vw,150px) 20px}
+.endiadi p{font-family:var(--serif);font-size:clamp(28px,4vw,56px);line-height:1.15;max-width:900px;margin:0 auto}
+@media (max-width:760px){.studio{grid-template-columns:1fr}.studio>div{min-height:70vh}}
+</style>
+  <div class="studio">
+    <div class="a"><h1 class="wg" style="color:var(--white);text-shadow:0 0 24px rgba(255,255,255,.45);position:relative;font-size:clamp(70px,10vw,150px)">Glaze.</h1><p class="lead">Ricerca estetica, radici nel lusso, direzione creativa. Il tempo lungo delle idee che durano.</p><p class="fd" style="color:#1d1a12">Giorgio Mallone</p></div>
+    <div class="b"><p class="ww" style="position:relative;color:var(--black);text-shadow:0 0 24px rgba(255,255,255,.95);font-size:clamp(60px,8vw,130px)">Glow.</p><p class="lead">Digital-native, social-first, veloce. Legge piattaforme e cultura di internet in tempo reale.</p><p class="fd" style="color:#e6e61f">Lollo Di Cosmo</p></div>
+  </div>
+  <div class="endiadi"><p>Endiadi: un solo concetto espresso con due elementi. Nessun progetto appartiene a una sola delle due anime.</p></div>
+  <div class="place"><img src="assets/studio.jpg" alt="La terrazza dello studio 3KDM a Milano" loading="lazy"><p>The Studio.<br><i>Via Morimondo 26</i></p></div>
+</section>
+
+<!-- CONTATTI -->
+<section class="page" id="p-contatti">
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);padding-top:clamp(140px,20vh,200px)}
+.contact h1{font-size:clamp(56px,9vw,140px);font-weight:500;line-height:.88;color:var(--glow);text-shadow:0 0 28px rgba(255,255,39,.55)}
+.info{margin-top:40px;font-size:13px;line-height:1.9;color:#bdbdbd}
+form{display:grid;gap:18px;align-content:start}
+label{font-size:11px;color:var(--grey);display:grid;gap:8px}
+input,textarea{background:transparent;border:0;border-bottom:1px solid #3a3a3a;color:#fff;font:inherit;font-size:15px;padding:8px 0}
+textarea{min-height:110px;resize:vertical}
+form button{justify-self:start;background:var(--glow);color:var(--black);border-radius:40px;padding:14px 26px;font-size:13px;font-weight:500}
+.note{font-size:12px;color:var(--glow);min-height:18px}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+  <div class="sec contact">
+    <div>
+      <h1>All eyes<br>on you.</h1>
+      <div class="info">3KDM S.R.L.<br>Via Morimondo 26, 20143 Milano<br>P.IVA 03239410602<br>info@3kdm.it<br>
+        <a href="https://www.instagram.com/3kdm.it/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://it.linkedin.com/company/3kdm" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <form id="form" novalidate>
+      <label>Nome e cognome<input name="n" autocomplete="name"></label>
+      <label>Azienda o brand<input name="a" autocomplete="organization"></label>
+      <label>Email<input name="e" type="email" autocomplete="email" placeholder="nome@azienda.it"></label>
+      <label>Il progetto<textarea name="p" placeholder="Un brief, un'idea o anche solo un'intuizione"></textarea></label>
+      <button type="submit">Invia richiesta</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:40px clamp(18px,4vw,56px);font-size:11px;color:#8a8a8a;border-top:1px solid #1f1f1f}
+</style>
+<footer><span>3KDM S.R.L. · Via Morimondo 26, Milano · P.IVA 03239410602</span><span>info@3kdm.it</span></footer>
+
+<script>
+const CASES=[
+ {c:'Lanificio Colombo',d:'Campagna worldwide: direzione creativa, casting, produzione, video e foto',m:'assets/neve.mp4',t:'v',wide:1},
+ {c:'Holy Water Milano',d:'Visual story ideata e prodotta da 3KDM',m:'assets/beauty.jpg',t:'i'},
+ {c:'Nutritask',d:'Direzione creativa e produzione della campagna TV per la nuova linea',m:'assets/makeup.mp4',t:'v',off:1},
+ {c:'Urban Lighting × Giorgio Mallone',d:'Tratto: collaborazione in edizione limitata, la luce come tela',m:'assets/lampade.mp4',t:'v'},
+ {c:'Beauty',d:'A new perspective on beauty: direzione creativa e produzione',m:'assets/skincare.jpg',t:'i',off:1},
+ {c:'3KDMTV',d:'He taught us to dream: contenuto originale dello studio',m:'assets/3kdmtv.mp4',t:'v',wide:1},
+ {c:'Con Mollica o Senza',d:'Apertura dello store di Torino: contenuti verticali, attivazioni e affissioni',t:'x',x:'Con Mollica o Senza'},
+ {c:'Illustrazione',d:'Progetto illustrato',m:'assets/cammello.jpg',t:'i',off:1}
+];
+const CLIENTS=['Lanificio Colombo','Holy Water Milano','Nutritask','Urban Lighting','Brioni','Nike','Cipriani','Ravenna by Cipriani','AC Milan','Da Vittorio','EA Sports','Piacenza 1733','Kebhouze','Longhi','Ruzza Watch','Con Mollica o Senza','PromoPharma','Old Wild West','Osteria Da Fortunata','La Casa Iberica'];
+const PREV={'Lanificio Colombo':'assets/neve.mp4','Nutritask':'assets/makeup.mp4','Urban Lighting':'assets/lampade.mp4','Holy Water Milano':'img:assets/beauty.jpg'};
+
+function caseHTML(k){const off=k.off?' offset':'',wide=k.wide?' wide':'';
+ if(k.t==='x')return `<a class="case txt${off}" href="#contatti"><div class="media"><span>${k.x}</span></div><h3>${k.c}</h3><p>${k.d}</p></a>`;
+ const media=k.t==='v'?`<video src="${k.m}" muted loop playsinline preload="metadata"></video>`:`<img src="${k.m}" alt="${k.c}" loading="lazy">`;
+ return `<a class="case${wide}${off}" href="#lavori"><div class="media">${media}</div><h3>${k.c}</h3><p>${k.d}</p></a>`;}
+document.getElementById('casesHome').innerHTML=CASES.slice(0,4).map(caseHTML).join('');
+document.getElementById('casesAll').innerHTML=CASES.map(caseHTML).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+document.querySelectorAll('.case video,.sys video').forEach(v=>io.observe(v));
+
+const ul=document.getElementById('clients');
+CLIENTS.forEach(c=>{const li=document.createElement('li');const a=document.createElement('a');a.href=PREV[c]?'#lavori':'#contatti';a.textContent=c;a.dataset.c=c;li.append(a);ul.append(li)});
+const menu=document.getElementById('menu'),ob=document.getElementById('openMenu'),mv=document.getElementById('mvid'),mc=document.getElementById('mcap'),mp=document.getElementById('mprev');
+let mimg=null;
+function preview(c){mc.textContent=c;const s=PREV[c];if(mimg){mimg.remove();mimg=null}
+ if(s&&s.startsWith('img:')){mv.removeAttribute('src');mv.load();mimg=document.createElement('img');mimg.src=s.slice(4);mimg.alt='';mp.prepend(mimg)}
+ else if(s){mv.src=s;mv.play().catch(()=>{})}else{mv.removeAttribute('src');mv.load()}}
+ul.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(a)preview(a.dataset.c)});
+ul.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)preview(a.dataset.c)});
+function openM(){menu.classList.add('on');document.body.classList.add('menu-on');ob.setAttribute('aria-expanded','true');preview('Lanificio Colombo')}
+function closeM(){menu.classList.remove('on');document.body.classList.remove('menu-on');ob.setAttribute('aria-expanded','false');mv.pause()}
+ob.addEventListener('click',openM);document.getElementById('closeMenu').addEventListener('click',closeM);
+menu.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+const pages=['home','lavori','experience','studio','contatti'];
+function route(){const h=(location.hash||'#home').slice(1);const r=pages.includes(h)?h:'home';
+ pages.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===r));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+const root=document.documentElement,hero=document.getElementById('hero'),dot=document.getElementById('dot');
+let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty,moved=false,tiltOn=false;
+const touch=matchMedia('(hover:none)').matches;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;moved=true});
+(function loop(t){
+ if(touch&&!tiltOn&&!moved){tx=innerWidth*(.5+.38*Math.sin(t/2400));ty=innerHeight*(.5+.12*Math.cos(t/3100))}
+ cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;root.style.setProperty('--mx',cx+'px');root.style.setProperty('--my',cy+'px');
+ const r=hero.getBoundingClientRect();if(r.bottom>0){hero.style.setProperty('--hx',(cx-r.left)+'px');hero.style.setProperty('--hy',(cy-r.top)+'px');
+  const g=(cx-r.left)>r.width/2;hero.classList.toggle('glow',g);hero.classList.toggle('glaze',!g)}
+ requestAnimationFrame(loop)})(0);
+document.addEventListener('mouseover',e=>dot.classList.toggle('big',!!e.target.closest('a,button,.case')));
+
+/* a schermo intero: Nutritask parte da metà di Glow, 3KDMTV finisce alla base di Glaze e Glow */
+const fullMQ=matchMedia('(min-width:761px)');
+function placeWins(){const w2=hero.querySelector('.w2'),w3=hero.querySelector('.w3');
+ if(!fullMQ.matches){[w2,w3].forEach(w=>{w.style.top='';w.style.transform=''});return}
+ const h=hero.getBoundingClientRect(),g=hero.querySelector('.ww').getBoundingClientRect(),z=hero.querySelector('.wg').getBoundingClientRect();
+ const base=Math.max(g.bottom,z.bottom)-h.top;
+ w2.style.top=(g.top-h.top+g.height/2-w2.offsetHeight*(innerWidth>=1100?.10:.15))+'px';w2.style.transform='none';
+ w3.style.top=(base-w3.offsetHeight)+'px';w3.style.transform='translateX(-50%)'}
+addEventListener('resize',placeWins);document.fonts&&document.fonts.ready.then(placeWins);placeWins();
+
+/* video pop-up: tre punti fissi, compaiono a turno e spariscono senza muoversi */
+[...hero.querySelectorAll('.win')].forEach((w,i)=>{
+ const v=w.querySelector('video');
+ function run(){v.currentTime=0;v.play().catch(()=>{});w.classList.add('on');
+  setTimeout(()=>{w.classList.remove('on');setTimeout(()=>v.pause(),1100);setTimeout(run,3200+Math.random()*2400)},5000+Math.random()*1500)}
+ setTimeout(run,3400+i*2200);
+});
+
+const st=document.getElementById('stmt');
+function stmt(){const r=st.getBoundingClientRect(),k=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ const rev=Math.min(1,k/.6),out=Math.max(0,(k-.7)/.3);
+ st.style.setProperty('--gr',(rev*160)+'%');st.style.setProperty('--gy',(100-rev*50)+'%');st.style.setProperty('--gk',rev.toFixed(3));
+ st.style.setProperty('--ho',(Math.min(1,k*2)*(1-out*.4)).toFixed(3));st.style.setProperty('--hs',(.4+k*1.8).toFixed(3));st.style.setProperty('--hy2',(80-k*40)+'%')}
+addEventListener('scroll',stmt,{passive:true});stmt();
+
+if(touch){
+ const onTilt=e=>{if(e.gamma==null)return;tiltOn=true;tx=innerWidth*(.5+e.gamma/60);ty=innerHeight*(.5+(e.beta-45)/90)};
+ const btn=document.getElementById('tilt');
+ if(typeof DeviceOrientationEvent!=='undefined'){
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){btn.style.display='block';btn.addEventListener('click',async()=>{try{if(await DeviceOrientationEvent.requestPermission()==='granted')addEventListener('deviceorientation',onTilt)}catch(e){}btn.style.display='none'})}
+  else addEventListener('deviceorientation',onTilt)}}
+
+/* All eyes on you: da sfocato a leggibile scorrendo */
+const cta=document.getElementById('cta');
+function ctaFocus(){const max=document.documentElement.scrollHeight-innerHeight;
+ const start=cta.getBoundingClientRect().top+scrollY-innerHeight;
+ const k=Math.min(1,Math.max(0,(scrollY-start)/Math.max(1,max-start)));
+ const e=k*k*(3-2*k);
+ cta.style.setProperty('--cb',((1-e)*16).toFixed(2)+'px');cta.style.setProperty('--co',(.3+e*.7).toFixed(2));
+ cta.style.setProperty('--fr',(e*30).toFixed(2)+'vmax')}
+addEventListener('scroll',ctaFocus,{passive:true});ctaFocus();
+
+/* cambio vista: desktop, tablet, mobile */
+const inFrame=new URLSearchParams(location.search).has('frame');
+const views=document.getElementById('views'),stage=document.getElementById('stage'),sf=document.getElementById('stageFrame'),sl=document.getElementById('stageLbl');
+if(inFrame){views.remove();document.querySelector('.preview').style.display='none'}
+else views.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ views.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const w=+b.dataset.w;if(!w){stage.classList.remove('on');sf.removeAttribute('src');document.body.style.overflow='';return}
+ sf.style.width=w+'px';sl.textContent=(w===390?'Mobile':'Tablet')+' · '+w+' px';
+ const u=location.pathname+'?frame=1'+(location.hash||'');if(sf.getAttribute('src')!==u)sf.src=u;
+ stage.classList.add('on');document.body.style.overflow='hidden'});
+
+const ld=document.getElementById('loader'),cn=document.getElementById('count');let n=0;
+const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));cn.textContent=n;if(n>=100){clearInterval(iv);setTimeout(()=>ld.classList.add('done'),250)}},45);
+
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,no=document.getElementById('note');
+ if(!f.n.value.trim()||!f.p.value.trim()){no.textContent='Inserisci nome e progetto.';return}
+ if(!/^\S+@\S+\.\S+$/.test(f.e.value)){no.textContent='Inserisci un indirizzo email valido.';return}
+ no.textContent='Anteprima: in questa demo la richiesta non viene inviata.'});
+</script>
+</body>
+</html>
