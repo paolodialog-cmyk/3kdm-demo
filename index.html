@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="bianco">
 
 <style>
 .preview{position:fixed;top:0;left:0;right:0;z-index:95;background:var(--glow);color:var(--black);font-size:11px;text-align:center;padding:6px 12px}
@@ -531,14 +531,14 @@ else views.addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  views.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  const w=+b.dataset.w;if(!w){stage.classList.remove('on');sf.removeAttribute('src');document.body.style.overflow='';return}
  sf.style.width=w+'px';sl.textContent=(w===390?'Mobile':'Tablet')+' · '+w+' px';
- const u=location.pathname+'?frame=1&theme='+(window.__theme?__theme():'dark')+(location.hash||'');if(sf.getAttribute('src')!==u)sf.src=u;
+ const u=location.pathname+'?frame=1&theme='+(window.__theme?__theme():'light')+(location.hash||'');if(sf.getAttribute('src')!==u)sf.src=u;
  stage.classList.add('on');document.body.style.overflow='hidden'});
 
 
 (function(){const b=document.body,t=document.getElementById('theme');const q=new URLSearchParams(location.search);
- let th=q.get('theme');if(!th){try{th=localStorage.getItem('3kdm-theme')}catch(e){}}
- if(th==='light')b.classList.add('bianco');
- t.addEventListener('click',()=>{const on=b.classList.toggle('bianco');try{localStorage.setItem('3kdm-theme',on?'light':'dark')}catch(e){}
+ let th=q.get('theme');if(!th){try{th=localStorage.getItem('3kdm-tema')}catch(e){}}
+ b.classList.toggle('bianco',th!=='dark');
+ t.addEventListener('click',()=>{const on=b.classList.toggle('bianco');try{localStorage.setItem('3kdm-tema',on?'light':'dark')}catch(e){}
   const f=document.querySelector('.stage iframe');if(f&&f.getAttribute('src')){f.src=location.pathname+'?frame=1&theme='+(on?'light':'dark')+(location.hash||'')}});
  window.__theme=()=>b.classList.contains('bianco')?'light':'dark'})();
 const ld=document.getElementById('loader'),cn=document.getElementById('count');let n=0;
