@@ -8,12 +8,12 @@
 <meta name="claude:search" content="Anteprima di sito per uno studio creativo milanese: la home ha un video di montagne a tutto schermo con altri video che compaiono a turno in tre punti, e una luce oro o gialla che segue il puntatore e appare dove passa, con video che compaiono a sorpresa. Lettering molto grande, lavori in grandi immagini, una sezione experience con elenco dei servizi e un menu a tutto schermo con la lista dei clienti. Ricorda il portfolio di un'agenzia di moda e produzione video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Unbounded:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Google+Sans+Flex:wght@400..700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--black:#090909;--white:#FCFBFA;--glow:#FFFF27;--gold:#BF981D;--gold-t:#E8C24A;--gold-rgb:191,152,29;--grey:#919191;
---sans:'Unbounded',system-ui,sans-serif;--serif:'Bodoni Moda',Georgia,serif;--p:50%;--mx:50vw;--my:50vh}
+--sans:'Google Sans Flex',system-ui,sans-serif;--body:'Roboto',system-ui,sans-serif;--serif:'Bodoni Moda',Georgia,serif;--p:50%;--mx:50vw;--my:50vh}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--black);color:var(--white);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--black);color:var(--white);font-family:var(--body);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
@@ -32,13 +32,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dot.big{width:64px;height:64px;margin:-32px 0 0 -32px}
 @media (hover:none){.dot{display:none}}
 header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);mix-blend-mode:difference;color:#fff}
+h1,h2,h3,.logo,.ww,button,.cta a,.m-close,.views button{font-family:var(--sans)}
 .logo{font-weight:700;font-size:20px;letter-spacing:.32em}
 .logo{display:inline-flex}
 .logo span{display:inline-block;animation:lwave 6.4s ease-in-out infinite}
 .logo span:nth-child(2){animation-delay:-.9s}.logo span:nth-child(3){animation-delay:-1.8s}.logo span:nth-child(4){animation-delay:-2.7s}
 @keyframes lwave{0%,100%{filter:blur(0)}25%{filter:blur(2.4px)}50%{filter:blur(.3px)}75%{filter:blur(1.2px)}}
 .menu-btn{font-size:12px;letter-spacing:.08em;display:flex;gap:10px;align-items:center}
-.menu-btn span{display:block;width:26px;height:1px;background:currentColor;box-shadow:0 6px 0 currentColor}
+.menu-btn .mi{display:block;width:26px;height:26px;filter:blur(.7px);transition:opacity .35s ease,transform .35s ease}
+.menu-btn .mi.out{opacity:0;transform:scale(.6) rotate(-40deg)}
+.menu-btn:hover .mi{transform:scale(1.15)}
 </style>
 <div class="preview">Anteprima di proposta — non è il sito ufficiale di 3KDM</div>
 <style>
@@ -56,7 +59,7 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 <div class="dot" id="dot" aria-hidden="true"></div>
 <header>
   <a href="#home" class="logo" aria-label="3KDM, home"><span>3</span><span>K</span><span>D</span><span>M</span></a>
-  <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true"></span></button>
+  <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <svg class="mi" id="mi" aria-hidden="true"><use href="#i3"/></svg></button>
 </header>
 
 <style>
@@ -107,6 +110,19 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 
 <main>
 <!-- HOME -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ig" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e9e91c"/><stop offset=".6" stop-color="#FFFF27"/><stop offset="1" stop-color="#ffffb0"/></linearGradient>
+<filter id="ib" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<symbol id="i1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="url(#ig)" stroke-width="18" stroke-dasharray="150 64" transform="rotate(150 50 50)"/></symbol>
+<symbol id="i2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ig)" stroke-width="20"/></symbol>
+<symbol id="i3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="url(#ig)"/></symbol>
+<symbol id="i4" viewBox="0 0 100 100"><path fill="url(#ig)" fill-rule="evenodd" d="M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zM50 16a14 14 0 1 0 0 28a14 14 0 1 0 0-28z"/></symbol>
+<symbol id="i5" viewBox="0 0 100 100"><g fill="url(#ig)"><circle cx="17" cy="50" r="11"/><circle cx="50" cy="50" r="11"/><circle cx="83" cy="50" r="11"/></g></symbol>
+<symbol id="i6" viewBox="0 0 100 100"><g fill="url(#ig)"><path d="M8 46h84a42 42 0 0 1-84 0z"/><circle cx="50" cy="40" r="16"/></g></symbol>
+<symbol id="i7" viewBox="0 0 100 100"><path fill="url(#ig)" fill-rule="evenodd" d="M36 20a30 30 0 1 1 0 60a30 30 0 1 1 0-60zM64 20a30 30 0 1 1 0 60a30 30 0 1 1 0-60z"/></symbol>
+<symbol id="i8" viewBox="0 0 100 100"><g fill="url(#ig)"><circle cx="31" cy="31" r="15"/><circle cx="69" cy="31" r="15"/><circle cx="31" cy="69" r="15"/><circle cx="69" cy="69" r="15"/></g></symbol>
+<symbol id="i9" viewBox="0 0 100 100"><path fill="url(#ig)" fill-rule="evenodd" d="M30 24h40a26 26 0 0 1 0 52h-40a26 26 0 0 1 0-52zM68 34a16 16 0 1 0 0 32a16 16 0 1 0 0-32z"/></symbol>
+</defs></svg>
 <section class="page" id="p-home">
 <style>
 .page{display:none}.page.on{display:block}
@@ -141,7 +157,7 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 .words>div:first-child{justify-self:end;text-align:right}
 .words>div:last-child{justify-self:start}
 .wg{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(70px,12vw,200px);line-height:.85;color:var(--gold-t);text-shadow:0 0 24px rgba(var(--gold-rgb),.9),0 0 80px rgba(var(--gold-rgb),.55)}
-.ww{font-weight:500;font-size:clamp(58px,10vw,168px);line-height:.9;color:var(--glow);filter:blur(.4px);text-shadow:0 0 20px rgba(255,255,39,.9),0 0 70px rgba(255,255,160,.75)}
+.ww{font-weight:600;font-size:clamp(58px,10vw,168px);line-height:.9;color:var(--glow);filter:blur(.4px);text-shadow:0 0 20px rgba(255,255,39,.9),0 0 70px rgba(255,255,160,.75)}
 .souls{font-size:clamp(12px,1vw,14px);line-height:1.55;margin-top:18px;color:#ece7dc;max-width:330px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .words>div:first-child .souls{margin-left:auto;font-family:var(--serif);font-size:clamp(14px,1.15vw,17px)}
 .founder{font-size:11px;color:rgba(255,255,255,.16);margin-top:10px}
@@ -167,7 +183,7 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 .statement{position:relative;height:220vh;background:var(--black)}
 .statement .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
 .statement .halo{position:absolute;left:50%;top:var(--hy2,50%);width:70vmax;height:40vmax;margin:-20vmax 0 0 -35vmax;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,39,.55),rgba(255,255,39,.12) 45%,transparent 70%);filter:blur(40px);opacity:var(--ho,0);transform:scale(var(--hs,.4))}
-.statement p{position:relative;font-family:var(--sans);font-size:clamp(50px,9vw,160px);font-weight:500;line-height:.9;color:transparent;background:radial-gradient(circle at 50% var(--gy,0%),#FFFF27 0,#FFFF27 calc(var(--gr,0%) * .8),transparent var(--gr,0%));-webkit-background-clip:text;background-clip:text;filter:blur(.4px) drop-shadow(0 0 calc(var(--gk,0) * 20px) rgba(255,255,39,.9)) drop-shadow(0 0 calc(var(--gk,0) * 60px) rgba(255,255,160,.6))}
+.statement p{position:relative;font-family:var(--sans);font-size:clamp(50px,9vw,160px);font-weight:600;letter-spacing:-.02em;line-height:.9;color:transparent;background:radial-gradient(circle at 50% var(--gy,0%),#FFFF27 0,#FFFF27 calc(var(--gr,0%) * .8),transparent var(--gr,0%));-webkit-background-clip:text;background-clip:text;filter:blur(.4px) drop-shadow(0 0 calc(var(--gk,0) * 20px) rgba(255,255,39,.9)) drop-shadow(0 0 calc(var(--gk,0) * 60px) rgba(255,255,160,.6))}
 </style>
 <div class="statement" id="stmt"><div class="stick"><div class="halo"></div><p>From ideas<br>to impact.</p></div></div>
 
@@ -196,12 +212,49 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 </section>
 
 <style>
+.wa{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;color:var(--black)}
+.wa .h{position:relative;overflow:hidden;padding:clamp(110px,11vw,150px) clamp(28px,4vw,56px) clamp(40px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;transition:filter .8s ease,opacity .8s ease}
+.wa .y{background:#FFFF27}.wa .g{background:var(--black);color:var(--gold-t)}
+.wa .g .k,.wa .g h2{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--gold-t);text-shadow:0 0 24px rgba(var(--gold-rgb),.9),0 0 80px rgba(var(--gold-rgb),.55)}
+.wa .g h2{font-size:clamp(60px,9.4vw,164px);line-height:.95}
+.wa .g .pill{background:var(--black);color:var(--gold-t);border-color:var(--gold-t);box-shadow:0 0 14px rgba(var(--gold-rgb),.45)}
+.wa .h>*{transition:opacity .8s ease,filter .8s ease}
+.wa.on-g .y>*,.wa.on-y .g>*{opacity:.1;filter:blur(2px)}
+.wa .veil{z-index:3}
+.wa.on-g .veil .vl,.wa.on-y .veil .vr{opacity:1}
+.wa .k{font-family:var(--sans);font-weight:600;font-size:clamp(22px,2.4vw,36px)}
+.wa h2{position:relative;font-weight:600;font-size:clamp(56px,8.6vw,150px);line-height:1.02;letter-spacing:-.035em}
+.wa .pill{position:absolute;left:var(--x);top:var(--y);background:#fff;border:1.5px solid var(--black);border-radius:40px;padding:.28em .9em;font-family:var(--sans);font-weight:600;font-size:clamp(12px,1.15vw,17px);white-space:nowrap;animation:fl 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@media (max-width:760px){.wa{grid-template-columns:1fr}.wa .h{min-height:80vh}.wa .pill{font-size:12px}}
+</style>
+<section class="wa" id="wa">
+  <div class="h y"><p class="k">We are&hellip;</p>
+    <h2>Our<br>tone of<br>voice</h2>
+    <span class="pill" style="--x:42%;--y:30%">sharp</span>
+    <span class="pill" style="--x:8%;--y:44%;--d:-1.2s">sophisticated</span>
+    <span class="pill" style="--x:30%;--y:58%;--d:-2.4s">clear &amp; direct</span>
+    <span class="pill" style="--x:62%;--y:72%;--d:-3.6s">culturally aware</span>
+    <span class="pill" style="--x:22%;--y:84%;--d:-4.8s">emotionally intelligent</span>
+  </div>
+  <div class="h g"><p class="k">We are not&hellip;</p>
+    <h2>What<br>we are<br>not</h2>
+    <span class="pill" style="--x:10%;--y:32%;--d:-.6s">trend-dependent</span>
+    <span class="pill" style="--x:48%;--y:46%;--d:-1.8s">inaccessible</span>
+    <span class="pill" style="--x:18%;--y:60%;--d:-3s">cold</span>
+    <span class="pill" style="--x:62%;--y:72%;--d:-4.2s">overly corporate</span>
+    <span class="pill" style="--x:30%;--y:85%;--d:-5.4s">loud without purpose</span>
+  </div>
+  <div class="veil" aria-hidden="true"><i class="vl"></i><i class="vr"></i></div>
+</section>
+
+<style>
 .exp{position:relative;overflow:hidden;text-align:center;padding:clamp(100px,14vw,200px) 20px;border-top:1px solid #1c1c1c}
 .exp small{position:relative;display:block;font-size:11px;color:var(--grey);margin-bottom:26px}
 .exp ul{position:relative;list-style:none}
 .exp li{font-family:var(--serif);font-size:clamp(30px,4.6vw,70px);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em}
-.exp li i{font-style:normal;font-weight:400;font-family:var(--sans);font-size:.62em;color:var(--glow);text-transform:none;letter-spacing:0}
-.exp li b{font-weight:400;font-family:var(--sans);font-size:.62em;color:var(--glow);text-transform:none;letter-spacing:0}
+.exp li i{font-style:normal;font-weight:600;font-family:var(--sans);font-size:.62em;color:var(--glow);text-transform:none;letter-spacing:0}
+.exp li b{font-weight:600;font-family:var(--sans);font-size:.62em;color:var(--glow);text-transform:none;letter-spacing:0}
 </style>
 <section class="exp" id="exp-home">
   <small>Experience: come lavoriamo</small>
@@ -217,7 +270,7 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 
 <style>
 .cta{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#FFFF27 0,#FFFF27 var(--fr,0vmax),rgba(255,255,39,.35) calc(var(--fr,0vmax) + 6vmax),var(--black) calc(var(--fr,0vmax) + 16vmax));color:var(--black);text-align:center;padding:clamp(100px,16vw,200px) 20px}
-.cta h2{position:relative;font-size:clamp(56px,11vw,170px);font-weight:500;line-height:.86;text-shadow:0 0 34px rgba(255,255,255,calc(var(--co,.3) * .9));filter:blur(var(--cb,14px));opacity:var(--co,.3);transition:filter .2s linear}
+.cta h2{position:relative;font-size:clamp(56px,11vw,170px);font-weight:600;letter-spacing:-.03em;line-height:.86;text-shadow:0 0 34px rgba(255,255,255,calc(var(--co,.3) * .9));filter:blur(var(--cb,14px));opacity:var(--co,.3);transition:filter .2s linear}
 .cta a{position:relative;display:inline-block;margin-top:34px;background:var(--black);color:var(--glow);border-radius:40px;padding:14px 26px;font-size:13px}
 .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--black) 0,rgba(9,9,9,0) 38%,rgba(9,9,9,0) 62%,var(--black) 100%);pointer-events:none;z-index:1}
 .cta h2,.cta a{z-index:2}
@@ -287,7 +340,7 @@ header{position:fixed;top:26px;left:0;right:0;z-index:80;display:flex;justify-co
 <section class="page" id="p-contatti">
 <style>
 .contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);padding-top:clamp(140px,20vh,200px)}
-.contact h1{font-size:clamp(56px,9vw,140px);font-weight:500;line-height:.88;color:var(--glow);text-shadow:0 0 28px rgba(255,255,39,.55)}
+.contact h1{font-size:clamp(56px,9vw,140px);font-weight:600;letter-spacing:-.02em;line-height:.88;color:var(--glow);text-shadow:0 0 28px rgba(255,255,39,.55)}
 .info{margin-top:40px;font-size:13px;line-height:1.9;color:#bdbdbd}
 form{display:grid;gap:18px;align-content:start}
 label{font-size:11px;color:var(--grey);display:grid;gap:8px}
@@ -416,6 +469,8 @@ function ctaFocus(){const max=document.documentElement.scrollHeight-innerHeight;
  cta.style.setProperty('--cb',((1-e)*16).toFixed(2)+'px');cta.style.setProperty('--co',(.3+e*.7).toFixed(2));
  cta.style.setProperty('--fr',(e*30).toFixed(2)+'vmax')}
 addEventListener('scroll',ctaFocus,{passive:true});ctaFocus();
+(function(){const wa=document.getElementById('wa');const set=e=>{const r=wa.getBoundingClientRect();const mob=innerWidth<=760;const g=mob?(e.clientY-r.top)>r.height/2:(e.clientX-r.left)>r.width/2;wa.classList.toggle('on-g',g);wa.classList.toggle('on-y',!g)};wa.addEventListener('pointermove',set);wa.addEventListener('pointerleave',()=>wa.classList.remove('on-g','on-y'))})();
+(function(){const mi=document.getElementById('mi'),u=mi.querySelector('use'),seq=['i3','i1','i4','i5','i2','i6','i7','i8','i9'];let k=0;setInterval(()=>{mi.classList.add('out');setTimeout(()=>{k=(k+1)%seq.length;u.setAttribute('href','#'+seq[k]);mi.classList.remove('out')},350)},1800)})();
 
 /* cambio vista: desktop, tablet, mobile */
 const inFrame=new URLSearchParams(location.search).has('frame');
