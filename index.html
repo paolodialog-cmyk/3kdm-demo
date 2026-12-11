@@ -59,7 +59,8 @@ h1,h2,h3,.logo,.ww,button,.cta a,.m-close,.views button{font-family:var(--sans)}
 <div class="dot" id="dot" aria-hidden="true"></div>
 <header>
   <a href="#home" class="logo" aria-label="3KDM, home"><span>3</span><span>K</span><span>D</span><span>M</span></a>
-  <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <svg class="mi" id="mi" aria-hidden="true"><use href="#i3"/></svg></button>
+  <div class="hr"><button class="theme" id="theme" aria-label="Cambia fondo: nero o bianco"><span class="d">Nero</span><i></i><span class="l">Bianco</span></button>
+  <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <svg class="mi" id="mi" aria-hidden="true"><use href="#i3"/></svg></button></div>
 </header>
 
 <style>
@@ -373,6 +374,56 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;paddin
 </style>
 <footer><span>3KDM S.R.L. · Via Morimondo 26, Milano · P.IVA 03239410602</span><span>info@3kdm.it</span></footer>
 
+<style id="tema-bianco">
+.hr{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.theme{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em}
+.theme span{opacity:.45;transition:opacity .3s}
+.theme i{position:relative;width:30px;height:16px;border:1px solid currentColor;border-radius:20px}
+.theme i::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+body:not(.light) .theme .d,body.bianco .theme .l{opacity:1}
+body.bianco .theme i::after{transform:translateX(14px)}
+@media (max-width:760px){.theme span{display:none}}
+body,.hero,.statement{transition:background-color .6s ease,color .6s ease}
+/* --- fondo bianco, come la presentazione 3KDM --- */
+body.bianco{background:var(--white);color:var(--black)}
+body.bianco .loader{background:var(--white)}
+body.bianco .loader .n{color:var(--black);text-shadow:0 0 30px rgba(255,255,39,.95),0 0 70px rgba(255,255,39,.8)}
+body.bianco .hero{background:var(--white)}
+body.bianco .hero .master{filter:brightness(1.12) saturate(.75)}
+body.bianco .shade{background:radial-gradient(ellipse at center,rgba(252,251,250,.42) 20%,rgba(252,251,250,.7) 100%)}
+body.bianco .light .gz-dark{background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),transparent 0,transparent 14vmax,rgba(252,251,250,.7) 52vmax)}
+body.bianco .light .gz-gold,body.bianco .light .gw-yel{mix-blend-mode:multiply}
+body.bianco .light .gz-gold{background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(232,194,74,.45) 0,rgba(191,152,29,.18) 16vmax,transparent 42vmax)}
+body.bianco .light .gw-yel{background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(255,255,39,.75) 0,rgba(255,255,90,.35) 18vmax,transparent 46vmax)}
+body.bianco .veil .vl{background:linear-gradient(to left,rgba(252,251,250,0),rgba(252,251,250,.94) 16%)}
+body.bianco .veil .vr{background:linear-gradient(to right,rgba(252,251,250,0),rgba(252,251,250,.94) 16%)}
+@media (max-width:760px){body.bianco .veil .vl{background:linear-gradient(to top,rgba(252,251,250,0),rgba(252,251,250,.94) 16%)}body.bianco .veil .vr{background:linear-gradient(to bottom,rgba(252,251,250,0),rgba(252,251,250,.94) 16%)}}
+body.bianco .wg{color:#BF981D;text-shadow:0 0 22px rgba(232,194,74,.55),0 0 60px rgba(255,255,39,.35)}
+body.bianco .ww{color:var(--black);filter:none;text-shadow:0 0 22px rgba(255,255,39,1),0 0 60px rgba(255,255,39,.9),0 0 110px rgba(255,255,39,.7)}
+body.bianco .souls{color:#2b2b2b;text-shadow:0 0 14px rgba(252,251,250,.9)}
+body.bianco .founder{color:rgba(9,9,9,.25)}
+body.bianco .win{box-shadow:0 30px 70px rgba(9,9,9,.18)}
+body.bianco .statement{background:var(--white)}
+body.bianco .statement p{background-image:radial-gradient(circle at 50% var(--gy,0%),#090909 0,#090909 calc(var(--gr,0%) * .8),transparent var(--gr,0%))}
+body.bianco .h2 i{color:var(--black);background:linear-gradient(transparent 55%,#FFFF27 55%)}
+body.bianco .case .media{background:#ecf0f1}
+body.bianco .link{color:var(--black)}
+body.bianco .wa .g{background:var(--white)}
+body.bianco .wa .g .k,body.bianco .wa .g h2{color:#BF981D;text-shadow:0 0 22px rgba(232,194,74,.5)}
+body.bianco .wa .g .pill{background:#fff;color:#9c7c14;border-color:#BF981D;box-shadow:none}
+body.bianco .wa .veil .vl{background:linear-gradient(to left,rgba(252,251,250,0),rgba(252,251,250,.94) 16%)}
+body.bianco .wa .veil .vr{background:linear-gradient(to right,rgba(252,251,250,0),rgba(252,251,250,.94) 16%)}
+body.bianco .exp{border-top-color:#e6e3dd}
+body.bianco .exp li i,body.bianco .exp li b{color:var(--black);background:#FFFF27;border-radius:30px;padding:0 .28em}
+body.bianco .cta{background:radial-gradient(circle at 50% 46%,#FFFF27 0,#FFFF27 var(--fr,0vmax),rgba(255,255,39,.35) calc(var(--fr,0vmax) + 6vmax),var(--white) calc(var(--fr,0vmax) + 16vmax))}
+body.bianco .cta::after{background:linear-gradient(var(--white) 0,rgba(252,251,250,0) 38%,rgba(252,251,250,0) 62%,var(--white) 100%)}
+body.bianco footer{color:#919191}
+body.bianco .studio .a{background:var(--white)}
+body.bianco .studio .a .wg{color:#BF981D!important;text-shadow:0 0 22px rgba(232,194,74,.5)!important}
+body.bianco .contact h1{color:var(--black);text-shadow:0 0 26px rgba(255,255,39,1),0 0 70px rgba(255,255,39,.8)}
+body.bianco input,body.bianco textarea{color:var(--black);border-bottom-color:#cfcac0}
+body.bianco .place p{color:#fff}
+</style>
 <script>
 const CASES=[
  {c:'Lanificio Colombo',d:'Campagna worldwide: direzione creativa, casting, produzione, video e foto',m:'assets/neve.mp4',t:'v',wide:1},
@@ -480,9 +531,16 @@ else views.addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  views.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  const w=+b.dataset.w;if(!w){stage.classList.remove('on');sf.removeAttribute('src');document.body.style.overflow='';return}
  sf.style.width=w+'px';sl.textContent=(w===390?'Mobile':'Tablet')+' · '+w+' px';
- const u=location.pathname+'?frame=1'+(location.hash||'');if(sf.getAttribute('src')!==u)sf.src=u;
+ const u=location.pathname+'?frame=1&theme='+(window.__theme?__theme():'dark')+(location.hash||'');if(sf.getAttribute('src')!==u)sf.src=u;
  stage.classList.add('on');document.body.style.overflow='hidden'});
 
+
+(function(){const b=document.body,t=document.getElementById('theme');const q=new URLSearchParams(location.search);
+ let th=q.get('theme');if(!th){try{th=localStorage.getItem('3kdm-theme')}catch(e){}}
+ if(th==='light')b.classList.add('bianco');
+ t.addEventListener('click',()=>{const on=b.classList.toggle('bianco');try{localStorage.setItem('3kdm-theme',on?'light':'dark')}catch(e){}
+  const f=document.querySelector('.stage iframe');if(f&&f.getAttribute('src')){f.src=location.pathname+'?frame=1&theme='+(on?'light':'dark')+(location.hash||'')}});
+ window.__theme=()=>b.classList.contains('bianco')?'light':'dark'})();
 const ld=document.getElementById('loader'),cn=document.getElementById('count');let n=0;
 const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));cn.textContent=n;if(n>=100){clearInterval(iv);setTimeout(()=>ld.classList.add('done'),250)}},45);
 
